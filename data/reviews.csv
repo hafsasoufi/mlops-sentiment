@@ -1,0 +1,17 @@
+text,label
+"Le produit est excellent et la livraison rapide",positif
+"Je suis très satisfait de mon achat",positif
+"Le service client a été professionnel",positif
+"La qualité est remarquable",positif
+"Expérience parfaite, je recommande",positif
+"Le colis est arrivé cassé",negatif
+"Je suis déçu par cette commande",negatif
+"Le produit ne fonctionne pas",negatif
+"Le support ne répond jamais",negatif
+"La livraison était très en retard",negatif
+"Le produit est correct sans plus",neutre
+"La commande correspond à la description",neutre
+"Le délai est acceptable",neutre
+"Avis mitigé sur cet achat",neutre
+"Le service est standard",neutre
+

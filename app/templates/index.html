@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MLOps Sentiment</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; background: #f6f7fb; color: #18202c; }
+      main { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 18px #0001; }
+      textarea { width: 100%; min-height: 130px; margin: 1rem 0; padding: .75rem; box-sizing: border-box; }
+      button { background: #2457d6; color: white; border: 0; border-radius: 6px; padding: .7rem 1.2rem; cursor: pointer; }
+      #result { margin-top: 1.5rem; padding: 1rem; border-radius: 6px; background: #eef3ff; white-space: pre-wrap; }
+      .error { background: #fff0f0 !important; color: #9b1c1c; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Analyse de sentiments</h1>
+      <p>Saisissez un avis client pour obtenir la classe prédite par le modèle.</p>
+      <textarea id="text" maxlength="2000" placeholder="Exemple : Le service est rapide et excellent"></textarea>
+      <button id="submit">Analyser l'avis</button>
+      <div id="result" hidden></div>
+    </main>
+    <script>
+      const text = document.querySelector('#text');
+      const button = document.querySelector('#submit');
+      const result = document.querySelector('#result');
+      button.addEventListener('click', async () => {
+        result.hidden = false;
+        result.classList.remove('error');
+        try {
+          const response = await fetch('/predict', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text: text.value})
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.detail || 'Erreur de prédiction');
+          result.textContent = `Sentiment : ${data.sentiment}\nConfiance : ${data.confidence}\nModèle : ${data.model_version}`;
+        } catch (error) {
+          result.classList.add('error');
+          result.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>
+
